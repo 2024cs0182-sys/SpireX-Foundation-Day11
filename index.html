@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FrameFlow - Image Gallery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            min-height: 100vh;
+            background: #e9e7e1;
+            font-family: Arial, sans-serif;
+            color: #292b30;
+        }
+
+        .gallery {
+            max-width: 850px;
+            margin: 25px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            color: #a07845;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        h1 {
+            margin: 8px 0;
+            font-size: 30px;
+        }
+
+        .counter {
+            background: #f2eee7;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #795b35;
+        }
+
+        .image-frame {
+            width: 100%;
+            height: 430px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #eee;
+        }
+
+        #galleryImage {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        #galleryImage:hover {
+            transform: scale(1.03);
+        }
+
+        .caption {
+            margin: 18px 0;
+        }
+
+        #imageTitle {
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+
+        #imageDescription {
+            color: #858585;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border: none;
+            border-radius: 50%;
+            background: #d5d1ca;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .dot.active {
+            background: #a07845;
+            transform: scale(1.3);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-btn {
+            padding: 12px 22px;
+            background: #292b30;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav-btn:hover {
+            background: #a07845;
+        }
+
+        .play-btn {
+            padding: 12px 18px;
+            background: #f2eee7;
+            color: #72552e;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .play-btn:hover {
+            background: #e8ddcc;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 550px) {
+            .gallery {
+                padding: 17px;
+            }
+
+            .image-frame {
+                height: 280px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .controls {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .play-btn {
+                grid-column: span 2;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="gallery">
+
+        <div class="top">
+            <div>
+                <p class="tag">A LITTLE VISUAL JOURNEY</p>
+                <h1>My Image Gallery</h1>
+            </div>
+
+            <div class="counter" id="imageCount">
+                Image 1 of 4
+            </div>
+        </div>
+
+        <div class="image-frame">
+            <img id="galleryImage" src="" alt="Gallery photograph">
+        </div>
+
+        <div class="caption">
+            <h2 id="imageTitle"></h2>
+            <p id="imageDescription"></p>
+        </div>
+
+        <div class="dots" id="dots"></div>
+
+        <div class="controls">
+
+            <button class="nav-btn" id="prevBtn">
+                ← Previous
+            </button>
+
+            <button class="play-btn" id="playBtn">
+                ▶ Play Slideshow
+            </button>
+
+            <button class="nav-btn" id="nextBtn">
+                Next →
+            </button>
+
+        </div>
+
+        <p class="footer">
+            FRAMEFLOW | Created with HTML, CSS & JavaScript
+        </p>
+
+    </div>
+
+    <script>
+
+        // Gallery image details
+
+        const images = [
+            {
+                url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000",
+                title: "Into the Mountains",
+                description: "A peaceful view of nature and open landscapes."
+            },
+            {
+                url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000",
+                title: "Ocean Escape",
+                description: "Blue water and sunshine create a beautiful scene."
+            },
+            {
+                url: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1000",
+                title: "A Beautiful Journey",
+                description: "Discover the charm of a beautiful city."
+            },
+            {
+                url: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=1000",
+                title: "Forest Dreams",
+                description: "A quiet green forest filled with natural beauty."
+            }
+        ];
+
+        let currentImage = 0;
+        let slideshow;
+
+        const galleryImage = document.getElementById("galleryImage");
+        const imageTitle = document.getElementById("imageTitle");
+        const imageDescription = document.getElementById("imageDescription");
+        const imageCount = document.getElementById("imageCount");
+        const dots = document.getElementById("dots");
+        const playBtn = document.getElementById("playBtn");
+
+        // Display the selected image
+
+        function showImage() {
+
+            let photo = images[currentImage];
+
+            galleryImage.src = photo.url;
+            galleryImage.alt = photo.title;
+
+            imageTitle.innerText = photo.title;
+            imageDescription.innerText = photo.description;
+
+            imageCount.innerText =
+                "Image " + (currentImage + 1) + " of " + images.length;
+
+            updateDots();
+        }
+
+        // Create navigation dots
+
+        function createDots() {
+
+            for (let i = 0; i < images.length; i++) {
+
+                let dot = document.createElement("button");
+
+                dot.className = "dot";
+                dot.addEventListener("click", function() {
+
+                    currentImage = i;
+                    showImage();
+
+                });
+
+                dots.appendChild(dot);
+            }
+        }
+
+        // Highlight the current dot
+
+        function updateDots() {
+
+            let allDots = dots.querySelectorAll(".dot");
+
+            for (let i = 0; i < allDots.length; i++) {
+
+                allDots[i].classList.remove("active");
+
+            }
+
+            allDots[currentImage].classList.add("active");
+        }
+
+        // Show the next image
+
+        function nextImage() {
+
+            currentImage++;
+
+            if (currentImage >= images.length) {
+                currentImage = 0;
+            }
+
+            showImage();
+        }
+
+        // Show the previous image
+
+        function previousImage() {
+
+            currentImage--;
+
+            if (currentImage < 0) {
+                currentImage = images.length - 1;
+            }
+
+            showImage();
+        }
+
+        // Previous and Next button events
+
+        document.getElementById("nextBtn").addEventListener("click", nextImage);
+
+        document.getElementById("prevBtn").addEventListener("click", previousImage);
+
+        // Play or pause the slideshow
+
+        playBtn.addEventListener("click", function() {
+
+            if (slideshow) {
+
+                clearInterval(slideshow);
+                slideshow = null;
+
+                playBtn.innerText = "▶ Play Slideshow";
+
+            } else {
+
+                slideshow = setInterval(nextImage, 2500);
+
+                playBtn.innerText = "⏸ Pause Slideshow";
+
+            }
+
+        });
+
+        // Start the gallery
+
+        createDots();
+        showImage();
+
+    </script>
+
+</body>
+</html>
